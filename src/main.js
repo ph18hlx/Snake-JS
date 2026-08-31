@@ -20,7 +20,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 function startGame() {
-  snake = initSnake();
+  snake = initSnake(box);
   food = generateFood(box, canvas);
 
   gameInterval = setInterval(draw, gameSpeed); // Stockage de l'identifiant de l'intervalle
@@ -28,6 +28,11 @@ function startGame() {
 
 function draw() {
   // A compléter
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  drawFood(ctx, food, box)
+  drawSnake(ctx, snake, box)
+  drawScore(ctx, score)
+
 }
 
 startGame();
