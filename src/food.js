@@ -12,7 +12,7 @@
 export function generateFood(box, canvas) {
   // A compléter
   let x = Math.floor (Math.random() * (canvas.width / box)) * box
-  let y =  Math.floor (Math.random() * (canvas.height / box)) * box
+  let y = Math.floor (Math.random() * (canvas.height / box)) * box
   return {x, y}
 }
 
