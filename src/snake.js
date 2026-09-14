@@ -31,6 +31,21 @@ export function moveSnake(snake, direction,box) {
   let newX = head.x;
   let newY = head.y;
 
+  switch (direction) {
+  case "LEFT":
+    newX -= box;
+    break;
+  case "RIGHT":
+  newX += box;
+    break;
+  case "UP":
+    newY -= box;
+    break;
+  case "DOWN":
+  newY += box;
+  break;
+}
+
   return {x: newX, y: newY};
 }
 
