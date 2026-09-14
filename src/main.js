@@ -67,6 +67,7 @@ function gameOver() {
   ctx.textAlign = "center";
   ctx.fillText("LOOSE", canvas.width / 2, canvas.height / 2);
   restartBtn.style.display = "inline-block";
+  ctx.textAlign = "left";
 }
 
 startGame();
