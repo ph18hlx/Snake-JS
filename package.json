@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "doc": "jsdoc src -d docs"
   },
   "devDependencies": {
+    "jsdoc": "^4.0.5",
     "vite": "^5.4.1"
   }
 }

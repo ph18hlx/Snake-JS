@@ -1,4 +1,15 @@
 /**
+ * ETML
+ *
+ * Auteur initial : Thibaud Blasco Dias
+ * Date initiale : 29.08.2024
+ * Description : Gestion des touches directionnelles.
+ *
+ * @module  controls
+ * @author  Thibaud Blasco Dias
+ */
+
+/**
  * Gère le changement de direction du serpent en fonction de l'entrée de l'utilisateur.
  *
  * Cette fonction est appelée chaque fois qu'une touche directionnelle est pressée.
@@ -10,10 +21,10 @@
  * @param {string} currentDirection - La direction actuelle du serpent (peut être "UP", "DOWN", "LEFT", ou "RIGHT").
  * @returns {string} - La nouvelle direction du serpent après traitement, ou la direction actuelle si le changement n'est pas valide.
  */
-export function handleDirectionChange(event, currentDirection) {
+export const handleDirectionChange = (event, currentDirection) => {
   if (event.key === "ArrowLeft" && currentDirection !== "RIGHT") return "LEFT";
   if (event.key === "ArrowRight" && currentDirection !== "LEFT") return "RIGHT";
   if (event.key === "ArrowUp" && currentDirection !== "DOWN") return "UP";
   if (event.key === "ArrowDown" && currentDirection !== "UP") return "DOWN";
   return currentDirection;
-}
+};

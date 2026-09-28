@@ -1,3 +1,14 @@
+/**
+ * ETML
+ *
+ * Auteur initial : Thibaud Blasco Dias
+ * Date initiale : 29.08.2024
+ * Description : Chargement asynchrone de la configuration (config.json).
+ *
+ * @module  config
+ * @author  Thibaud Blasco Dias
+ */
+
 /** Valeurs utilisées si config.json est introuvable ou invalide. */
 const DEFAULT_CONFIG = { box: 20, gameSpeed: 200 };
 
@@ -9,7 +20,7 @@ const DEFAULT_CONFIG = { box: 20, gameSpeed: 200 };
  *
  * @returns {Promise<{box: number, gameSpeed: number}>} - La configuration du jeu.
  */
-export async function loadConfig() {
+export const loadConfig = async () => {
   try {
     const response = await fetch("/config.json");
     if (!response.ok) {
@@ -21,4 +32,4 @@ export async function loadConfig() {
     console.error("config.json illisible, valeurs par défaut utilisées :", error);
     return { ...DEFAULT_CONFIG };
   }
-}
+};

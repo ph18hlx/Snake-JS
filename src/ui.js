@@ -1,3 +1,14 @@
+/**
+ * ETML
+ *
+ * Auteur initial : Thibaud Blasco Dias
+ * Date initiale : 29.08.2024
+ * Description : Affichage du classement et des messages d'état dans la page.
+ *
+ * @module  ui
+ * @author  Thibaud Blasco Dias
+ */
+
 import { formatTime } from "./timer.js";
 
 /**
@@ -6,13 +17,13 @@ import { formatTime } from "./timer.js";
  * @param {HTMLElement} listElement - L'élément <ul> qui reçoit le classement.
  * @param {Array<{score: number, time: number}>} scores - Les scores à afficher.
  */
-export function renderLeaderboard(listElement, scores) {
+export const renderLeaderboard = (listElement, scores) => {
   listElement.replaceChildren();
 
   if (scores.length === 0) {
-    const empty = document.createElement("li");
-    empty.textContent = "Aucun score pour le moment";
-    listElement.appendChild(empty);
+    const emptyItem = document.createElement("li");
+    emptyItem.textContent = "Aucun score pour le moment";
+    listElement.appendChild(emptyItem);
     return;
   }
 
@@ -21,7 +32,7 @@ export function renderLeaderboard(listElement, scores) {
     item.textContent = `${index + 1}. ${entry.score} pts — ${formatTime(entry.time)}`;
     listElement.appendChild(item);
   });
-}
+};
 
 /**
  * Affiche (ou efface) un message d'état sous le canvas.
@@ -29,6 +40,6 @@ export function renderLeaderboard(listElement, scores) {
  * @param {HTMLElement} element - L'élément qui reçoit le message.
  * @param {string} message - Le message à afficher (chaîne vide pour effacer).
  */
-export function setStatus(element, message) {
+export const setStatus = (element, message) => {
   element.textContent = message;
-}
+};

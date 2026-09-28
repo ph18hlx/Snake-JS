@@ -1,3 +1,14 @@
+/**
+ * ETML
+ *
+ * Auteur initial : Thibaud Blasco Dias
+ * Date initiale : 29.08.2024
+ * Description : Tests unitaires du chronomètre.
+ *
+ * @module  timer.test
+ * @author  Thibaud Blasco Dias
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { formatTime, resetTimer, pauseTimer, resumeTimer, getElapsedTime } from "../src/timer.js";

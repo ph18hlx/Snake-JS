@@ -1,4 +1,17 @@
 /**
+ * ETML
+ *
+ * Auteur initial : Thibaud Blasco Dias
+ * Date initiale : 29.08.2024
+ * Description : Génération et affichage de la nourriture.
+ *
+ * @module  food
+ * @author  Thibaud Blasco Dias
+ */
+
+const FOOD_COLOR = "red";
+
+/**
  * Génère de manière aléatoire la position de la nourriture sur la grille du jeu.
  *
  * La nourriture est placée à une position aléatoire sur la grille, en s'assurant
@@ -8,19 +21,19 @@
  *
  * @param {number} box - La taille d'une case de la grille en pixels.
  * @param {HTMLCanvasElement} canvas - L'élément canvas représentant la surface de jeu.
- * @param {Array<{x: number, y: number}>} [snake=[]] - Les segments du serpent à éviter.
+ * @param {Array<{x: number, y: number}>} [snakeSegments=[]] - Les segments du serpent à éviter.
  * @returns {{x: number, y: number}} - Un objet contenant les coordonnées `x` et `y` de la nourriture générée.
  */
-export function generateFood(box, canvas, snake = []) {
+export const generateFood = (box, canvas, snakeSegments = []) => {
   let food;
   do {
     food = {
       x: Math.floor(Math.random() * (canvas.width / box)) * box,
       y: Math.floor(Math.random() * (canvas.height / box)) * box,
     };
-  } while (snake.some((segment) => segment.x === food.x && segment.y === food.y));
+  } while (snakeSegments.some((segment) => segment.x === food.x && segment.y === food.y));
   return food;
-}
+};
 
 /**
  * Dessine la nourriture (une pomme rouge) sur le canvas à la position spécifiée.
@@ -33,7 +46,7 @@ export function generateFood(box, canvas, snake = []) {
  * @param {{x: number, y: number}} food - Un objet contenant les coordonnées `x` et `y` où la nourriture doit être dessinée.
  * @param {number} box - La taille d'une case de la grille en pixels, utilisée pour déterminer la taille de la nourriture.
  */
-export function drawFood(ctx, food, box) {
-  ctx.fillStyle = "red";
+export const drawFood = (ctx, food, box) => {
+  ctx.fillStyle = FOOD_COLOR;
   ctx.fillRect(food.x, food.y, box, box);
-}
+};
