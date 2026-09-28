@@ -11,6 +11,7 @@
  * @returns {boolean} - Retourne `true` si la tête du serpent entre en collision avec un segment de son corps, sinon `false`.
  */
 export function checkCollision(head, snakeArray) {
+  // La boucle démarre à 1 : l'index 0 est la tête elle-même
   for (let i = 1; i < snakeArray.length; i++) {
     if (head.x === snakeArray[i].x && head.y === snakeArray[i].y) {
       return true;
@@ -33,11 +34,5 @@ export function checkCollision(head, snakeArray) {
  * @returns {boolean} - Retourne `true` si la tête du serpent entre en collision avec un mur, sinon `false`.
  */
 export function checkWallCollision(head, canvas, box) {
-  if (head.x < 0 || head.x + box > canvas.width) {
-    return true;
-  }
-  if (head.y < 0 || head.y + box > canvas.height) {
-    return true;
-  }
-  return false;
+  return head.x < 0 || head.x + box > canvas.width || head.y < 0 || head.y + box > canvas.height;
 }

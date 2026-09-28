@@ -11,10 +11,9 @@
  * @returns {string} - La nouvelle direction du serpent après traitement, ou la direction actuelle si le changement n'est pas valide.
  */
 export function handleDirectionChange(event, currentDirection) {
-  // A compléter
-  if(event.key === "ArrowLeft" && currentDirection !== "RIGHT") return "LEFT";
+  if (event.key === "ArrowLeft" && currentDirection !== "RIGHT") return "LEFT";
   if (event.key === "ArrowRight" && currentDirection !== "LEFT") return "RIGHT";
   if (event.key === "ArrowUp" && currentDirection !== "DOWN") return "UP";
   if (event.key === "ArrowDown" && currentDirection !== "UP") return "DOWN";
-return currentDirection;
+  return currentDirection;
 }

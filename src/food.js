@@ -3,21 +3,27 @@
  *
  * La nourriture est placée à une position aléatoire sur la grille, en s'assurant
  * que les coordonnées sont alignées sur la grille en fonction de la taille des cases (box).
- * La position générée est dans les limites du canvas, définies par sa largeur et sa hauteur.
+ * La position générée est dans les limites du canvas, définies par sa largeur et sa hauteur,
+ * et ne tombe jamais sur un segment du serpent.
  *
  * @param {number} box - La taille d'une case de la grille en pixels.
  * @param {HTMLCanvasElement} canvas - L'élément canvas représentant la surface de jeu.
+ * @param {Array<{x: number, y: number}>} [snake=[]] - Les segments du serpent à éviter.
  * @returns {{x: number, y: number}} - Un objet contenant les coordonnées `x` et `y` de la nourriture générée.
  */
-export function generateFood(box, canvas) {
-  // A compléter
-  let x = Math.floor (Math.random() * (canvas.width / box)) * box
-  let y = Math.floor (Math.random() * (canvas.height / box)) * box
-  return {x, y}
+export function generateFood(box, canvas, snake = []) {
+  let food;
+  do {
+    food = {
+      x: Math.floor(Math.random() * (canvas.width / box)) * box,
+      y: Math.floor(Math.random() * (canvas.height / box)) * box,
+    };
+  } while (snake.some((segment) => segment.x === food.x && segment.y === food.y));
+  return food;
 }
 
 /**
- * Dessine la nourriture sur le canvas à la position spécifiée.
+ * Dessine la nourriture (une pomme rouge) sur le canvas à la position spécifiée.
  *
  * Cette fonction utilise le contexte de rendu 2D pour dessiner un rectangle représentant
  * la nourriture à l'emplacement indiqué par les coordonnées `x` et `y`. La taille du rectangle
@@ -28,7 +34,6 @@ export function generateFood(box, canvas) {
  * @param {number} box - La taille d'une case de la grille en pixels, utilisée pour déterminer la taille de la nourriture.
  */
 export function drawFood(ctx, food, box) {
-  // A compléter
-  ctx.fillStyle = "yellow";
+  ctx.fillStyle = "red";
   ctx.fillRect(food.x, food.y, box, box);
 }

@@ -1,17 +1,18 @@
+const HEAD_COLOR = "#1b5e20"; // vert foncé : la nourriture est rouge
+const BODY_COLOR = "#4caf50";
+
 /**
  * Initialise le serpent au début du jeu.
  *
  * Cette fonction crée le serpent en tant que tableau contenant un seul segment,
  * positionné à une position de départ définie sur la grille.
  *
+ * @param {number} box - La taille d'une case de la grille en pixels.
  * @returns {Array<{x: number, y: number}>} - Un tableau contenant un objet représentant la position du premier segment du serpent.
  */
 export function initSnake(box) {
-  // A compléter
   return [{ x: 9 * box, y: 9 * box }];
-
 }
-
 
 /**
  * Déplace le serpent dans la direction actuelle.
@@ -25,28 +26,27 @@ export function initSnake(box) {
  * @param {number} box - La taille d'une case de la grille en pixels, utilisée pour déterminer la distance de déplacement du serpent.
  * @returns {{x: number, y: number}} - Un objet représentant les nouvelles coordonnées `x` et `y` de la tête du serpent après le déplacement.
  */
-export function moveSnake(snake, direction,box) {
-  // A compléter
+export function moveSnake(snake, direction, box) {
   const head = snake[0];
   let newX = head.x;
   let newY = head.y;
 
   switch (direction) {
-  case "LEFT":
-    newX -= box;
-    break;
-  case "RIGHT":
-  newX += box;
-    break;
-  case "UP":
-    newY -= box;
-    break;
-  case "DOWN":
-  newY += box;
-  break;
-}
+    case "LEFT":
+      newX -= box;
+      break;
+    case "RIGHT":
+      newX += box;
+      break;
+    case "UP":
+      newY -= box; // l'axe Y du canvas est orienté vers le bas
+      break;
+    case "DOWN":
+      newY += box;
+      break;
+  }
 
-  return {x: newX, y: newY};
+  return { x: newX, y: newY };
 }
 
 /**
@@ -62,17 +62,8 @@ export function moveSnake(snake, direction,box) {
  * @param {number} box - La taille d'une case de la grille en pixels, utilisée pour déterminer la taille de chaque segment du serpent.
  */
 export function drawSnake(ctx, snake, box) {
-  // A compléter
-  for (let i = 0; i < snake.length; i++){
-    if (i === 0) {
-      
-      ctx.fillStyle ="red"; // Affiche la tête du snake en rouge
-      } 
-      
-      else {
-    
-    ctx.fillStyle = "green"; // Affiche le corps du serpent en vert
-  }
-  ctx.fillRect(snake[i].x, snake[i].y, box, box);
-  }
+  snake.forEach((segment, index) => {
+    ctx.fillStyle = index === 0 ? HEAD_COLOR : BODY_COLOR;
+    ctx.fillRect(segment.x, segment.y, box, box);
+  });
 }

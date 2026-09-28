@@ -8,7 +8,10 @@
  * @param {number} score - Le score à afficher, qui est un entier.
  */
 export function drawScore(ctx, score) {
+  ctx.save();
   ctx.fillStyle = "black";
   ctx.font = "20px Arial";
+  ctx.textAlign = "left";
   ctx.fillText(`Score: ${score}`, 10, 20);
+  ctx.restore();
 }
